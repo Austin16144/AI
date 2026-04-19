@@ -1,0 +1,25 @@
+import time
+from layer2_ml_model_Revised import run_layer2
+
+text = "You are stupid and I hate you"
+
+# warmup (important)
+for _ in range(10):
+    run_layer2(text)
+
+start = time.time()
+
+N = 100
+
+for _ in range(N):
+    run_layer2(text)
+
+end = time.time()
+
+total_time = end - start
+per_request = total_time / N
+throughput = N / total_time
+
+print(f"Total time for {N} requests: {total_time:.4f} sec")
+print(f"Time per request: {per_request:.4f} sec")
+print(f"Throughput: {throughput:.2f} requests/sec")
